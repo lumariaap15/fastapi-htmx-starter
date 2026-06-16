@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Mis Tareas</h1>
+
+<!--
+  Este formulario usa HTMX en lugar de un submit tradicional:
+  - hx-post="/tasks"   -> envía los datos a ese endpoint por POST
+  - hx-target="#list"  -> mete la respuesta HTML dentro del elemento #list
+  - hx-swap="outerHTML"-> reemplaza ese elemento por completo
+  - hx-on::after-request="this.reset()" -> limpia el input al terminar
+  No hay una sola línea de JavaScript escrita por nosotros.
+-->
+<form hx-post="/tasks"
+      hx-target="#list"
+      hx-swap="outerHTML"
+      hx-on::after-request="this.reset()">
+    <input type="text" name="title" placeholder="¿Qué hay que hacer?" required>
+    <button type="submit">Agregar</button>
+</form>
+
+<!-- Aquí se renderiza la lista. Es un fragmento reutilizable. -->
+{% include "partials/task_list.html" %}
+{% endblock %}

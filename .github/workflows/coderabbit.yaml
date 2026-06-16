@@ -1,0 +1,18 @@
+# CodeRabbit hace code review automático en cada Pull Request.
+#
+# IMPORTANTE: CodeRabbit NO se instala con este archivo. Se instala
+# conectando tu repo de GitHub en https://coderabbit.ai (gratis para
+# repos públicos). Este archivo solo deja la configuración versionada.
+#
+# Una vez conectado, abre un PR y CodeRabbit comentará tu código solo.
+# La config real de comportamiento va en el archivo .coderabbit.yaml
+# de la raíz del repo (ver ese archivo).
+name: CodeRabbit
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "CodeRabbit revisa automáticamente vía la app de GitHub. Ver README."

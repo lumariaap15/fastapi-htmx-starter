@@ -1,0 +1,28 @@
+<!--
+  FRAGMENTO PARCIAL (partial).
+  Este pedacito de HTML se devuelve solo cuando HTMX pide una
+  actualización. El servidor manda HTML, no JSON: ese es el modelo
+  mental de HTMX.
+-->
+<ul id="list" class="task-list">
+    {% for task in tasks %}
+    <li class="{{ 'done' if task.done else '' }}">
+        <!-- Click en el texto -> alterna completado. -->
+        <span hx-post="/tasks/{{ task.id }}/toggle"
+              hx-target="#list"
+              hx-swap="outerHTML">
+            {{ task.title }}
+        </span>
+        <!-- Botón borrar -> DELETE. hx-confirm muestra un "¿seguro?". -->
+        <button class="delete"
+                hx-delete="/tasks/{{ task.id }}"
+                hx-target="#list"
+                hx-swap="outerHTML"
+                hx-confirm="¿Eliminar esta tarea?">
+            ✕
+        </button>
+    </li>
+    {% else %}
+    <li class="empty">No hay tareas todavía. ¡Agrega una!</li>
+    {% endfor %}
+</ul>

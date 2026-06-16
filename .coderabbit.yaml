@@ -1,0 +1,20 @@
+# Configuración de CodeRabbit (https://docs.coderabbit.ai)
+# Le pedimos que sea didáctico: estás aprendiendo, no enviando a producción.
+language: "es-ES"
+reviews:
+  profile: "chill"          # menos quisquilloso, ideal para aprender
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  auto_review:
+    enabled: true
+    drafts: false
+  path_instructions:
+    - path: "app/**"
+      instructions: >
+        El autor está aprendiendo desarrollo fullstack. Explica el PORQUÉ
+        de cada sugerencia en lenguaje sencillo. Prioriza enseñar buenas
+        prácticas sobre señalar errores menores de estilo.
+chat:
+  auto_reply: true

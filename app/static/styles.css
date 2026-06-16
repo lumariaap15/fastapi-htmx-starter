@@ -1,0 +1,89 @@
+/* Estilos mínimos y limpios. No necesitas dominar CSS para este proyecto,
+   pero leer esto te da una idea de lo básico. */
+
+:root {
+    --bg: #faf9f5;
+    --card: #ffffff;
+    --text: #1a1a1a;
+    --muted: #8a8a8a;
+    --accent: #3d8a5f;
+    --border: #e5e3dc;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 2rem 1rem;
+}
+
+main {
+    max-width: 540px;
+    margin: 0 auto;
+}
+
+h1 { font-size: 1.8rem; margin-bottom: 1.5rem; }
+
+form {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+button {
+    padding: 0.7rem 1.1rem;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+button:hover { opacity: 0.9; }
+
+.task-list { list-style: none; padding: 0; }
+
+.task-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.task-list li span { cursor: pointer; flex: 1; }
+
+.task-list li.done span {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.task-list li.empty {
+    justify-content: center;
+    color: var(--muted);
+    font-style: italic;
+}
+
+button.delete {
+    background: transparent;
+    color: var(--muted);
+    padding: 0.2rem 0.5rem;
+    font-size: 1rem;
+}
+
+button.delete:hover { color: #c0392b; }

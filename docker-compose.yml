@@ -1,0 +1,18 @@
+# Docker Compose levanta PostgreSQL por ti con UN solo comando:
+#   docker compose up -d
+# Así no tienes que instalar Postgres a mano en tu sistema.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: appdb
+    ports:
+      # Host 5433 -> contenedor 5432 (evita choque con un Postgres nativo en 5432)
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
